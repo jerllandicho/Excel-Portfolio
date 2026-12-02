@@ -1,11 +1,7 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html><head><meta charset="utf8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script type='text/javascript' nonce='nNPTjvGk/4gwI+JEB1ABaA==' src='https://5d0a8d42-973e-44eb-b86d-bb4866ecf562.frame.claudeusercontent.com/h67VmPayGC0p9e_9pbBcuRlk1tGauv3orWq0GaHJaZ4ydVFgDt__egemiRM9x5LdeOq4wS3vyLpf6YPzS3beiG59I2moQS-4QQ-I5FY-KYIcBe-ph8_QiB9zz1_yAOQ2jHCxRvr5JLdwAb4jE_3cEdOQ1lPCAG7fL58AhJAs4D7BwyrINDDuzSh8ewRvrISZhnKtwJ_57jYxuMueLBEIdr8mzQAzaUGA3Ewj67SJMMTwgnB9q55ozjRezZjqgN524ya0xbQzcaTrRmJ332JMPWXgd1m_0EJfjL-PGyTOtv7Fm7qJkYJaPXGSZxxpp1dB9HXiG1bBiMm4f4gbnfSiVCPmIz_rg6PtTkJI8v3q5OfzyyJ44OhBIizuFsraj3Lhi1fWQ0yRKrS6fYo_ZTnHJRLI08KLLXzdqOwGtDBrXL1iQQbPu4HYSyFHzafn3a0bXDrI56m4WGLidglSAN94sQzoSHSvIfr1SRDmcAjMjtRAQtD0L_kg_RIFPfuH_HILptXfuquZ7tx-Ci65ubyvC2dmBwdgG4MeRldIN9cFc9UkrEgMqC17_D4D1SGUrJF7vzLboyzmJJUg7Q1V5p_Gka1sQFdye2ph_tl6aNpLCIbFKRf9uBW6U7eiVjxDwY27pCzflLfznER1b8ErIJQINIryJhCBt0DlGOiYvul8gAe9Fe0J8uJB3BdcqSjKbdxKFswJm_9eCtmtXWodZSokkw'></script></head><body>
 <title>Bank Churn Final Dashboard</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
 <style>
 :root{--bg:#f4f6fa;--card:#fff;--fg:#14213d;--mut:#5b6784;--line:#dfe4ee;--hd:#14284b;--hdfg:#fff;--acc:#1f6feb;--bad:#d1432f;--ok:#2a9d8f;--grid:#e6eaf2;--chip:#eef2f9;--chipon:#14284b;--chipfg:#fff;--ref:#14213d}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1424;--card:#172038;--fg:#e8edf8;--mut:#9aa6c4;--line:#27324f;--hd:#0a1020;--acc:#5b9bff;--bad:#ff7a66;--ok:#4fc3b4;--grid:#26304c;--chip:#222c47;--chipon:#5b9bff;--chipfg:#0e1424;--ref:#e8edf8;color-scheme:dark}}
@@ -31,8 +27,6 @@ table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:6px 8px
 #tip{position:fixed;pointer-events:none;background:#0b1328;color:#fff;border-radius:8px;padding:7px 10px;font-size:12px;line-height:1.4;opacity:0;z-index:9;max-width:230px;transition:opacity .08s}
 @media(max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}.p,.p.t{grid-column:span 12}}
 </style>
-</head>
-<body>
 <header><div class="in"><h1>Bank Customer Churn Dashboard</h1><p>10,000 customers · France, Germany, Spain</p></div></header>
 <div class="in">
 <div class="kpis">
@@ -43,7 +37,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:6px 8px
 <div class="filters" id="filters"></div>
 <div class="sel" id="sel"></div>
 <div class="grid">
-<section class="p"><h2>Churn Rate for Selected Customers</h2><p class="s" id="dn-s"></p><svg id="donut" viewBox="0 0 300 200" role="img" aria-label="Churn donut"></svg><div class="lg" id="dn-lg"></div></section>
+<section class="p"><h2>Churn Rate for Selected Customers</h2><p class="s" id="dn-s"></p><svg id="donut" viewbox="0 0 300 200" role="img" aria-label="Churn donut"></svg><div class="lg" id="dn-lg"></div></section>
 
 <section class="p"><h2>Churn rate by age group</h2><p class="s">Dashed line = overall 20.37%. n = customers in the group. Hatched = fewer than 30.</p><svg id="c-age" role="img"></svg></section>
 <section class="p"><h2>Churn rate by number of products</h2><p class="s">Dashed line = overall 20.37%. n = customers in the group. Hatched = fewer than 30.</p><svg id="c-prod" role="img"></svg></section>
@@ -112,5 +106,4 @@ bars('c-age',V.ag,c.ag,{ref:OV});bars('c-prod',V.prod.map(p=>p+(p==1?' product':
 draw();
 </script>
 
-</body>
-</html>
+</body></html>
