@@ -283,6 +283,59 @@ The churn rate was calculated using:
 =SUMIF(Table1[Geography],H17,Table1[Exited_numeric])/COUNTIF(Table1[Geography],H17)
 ```
 
+### Q18. "Where does the data come from? Is it real?"
+
+- The dataset is a public dataset used for learning and portfolio work.
+- It may be synthetic or simplified, so the findings describe this dataset and should not be treated as claims about a specific real bank.
+- The dataset does not contain dates, so it shows which customers had left but not when they left.
+- Churn is identified using the `Exited` column.
+
+### Q19. "Why did you remove the Surname column?"
+
+- Surname was not needed for the churn analysis.
+- `CustomerId` already identifies each customer uniquely.
+- Removing Surname also avoided including unnecessary personal information in the public GitHub repository.
+- The column contained three blank values, which did not need to be filled in because the column was removed.
+
+### Q20. "What would you do next?"
+
+Based on the findings, I would:
+
+- Investigate why customers with 3–4 products have such high churn rates.
+- Look into why inactive customers aged 40–59 have a higher churn rate.
+- Understand why Germany has a higher churn rate than France and Spain.
+- Explore ways to retain the large number of customers holding only one product.
+- Collect customer feedback to better understand why people leave.
+
+More details are available in [Recommendations](Recommendations.md).
+
+### Q21. "What are the limitations of this analysis?"
+
+- The analysis shows patterns and relationships in the data, but it does not prove what causes customers to leave.
+- The dataset does not contain dates, so changes in churn over time cannot be examined.
+- The 3-product group (266 customers) and 4-product group (60 customers) are relatively small compared with the other groups.
+- The dataset does not include salesperson information, specific product types, or reasons for leaving.
+- The findings are based on one dataset and do not include comparisons with other banks.
+
+### Q22. "Why are some columns missing from the cleaned dataset?"
+
+- `Surname` was removed because it was not needed for the analysis and `CustomerId` already identifies each customer.
+- `EstimatedSalary` was removed because it was not used in the analysis and contained placeholder values.
+- The remaining columns were kept because they were relevant to the churn analysis or supported the PivotTables and dashboard.
+
+See the [Cleaning Log](Bank-Churn/Cleaning_Log.md) for the full explanation.
+
+### Q23. "Did the cleaning process change the original customer data?"
+
+- Duplicate records were removed, the two worksheets were combined, and inconsistent Geography values were standardised.
+- Balance values were converted from text into numbers.
+- Surname and EstimatedSalary were removed.
+- Age was converted into whole numbers.
+- The `Exited` field was prepared with readable Yes/No labels while keeping a numerical copy for calculations.
+- The original values of CreditScore, Gender, Tenure, Balance, NumOfProducts, IsActiveMember and Exited were checked against the cleaned dataset.
+- The comparison confirmed that these values matched the original records.
+
+See the [Cleaning Log](Bank-Churn/Cleaning_Log.md) for the cleaning steps and final checks.
 ---
 
 ## G. Limitations and Recommendations
