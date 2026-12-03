@@ -7,6 +7,8 @@ The project includes data cleaning, exploratory data analysis using PivotTables,
 
 **Key Result:** 2,037 out of 10,000 customers (20.37%) have left the bank.
 
+**Read the Summary:** [Click here](Summary.md) 
+
 ## Dashboard
 <img width="1077" height="969" alt="image" src="https://github.com/user-attachments/assets/e11da62c-d3e4-4be6-9fbc-9ddc25d12159" />
 
