@@ -41,10 +41,11 @@ The analysis identifies patterns but does not establish why customers leave.
 
 The dataset does not include sales records, specific product types, reasons for leaving, or dates of customer departure. These additional details would help investigate the findings further.
 
-### Conclusion
 
-The analysis identified several customer groups with higher churn rates and highlighted opportunities for further investigation.
+## Conclusion
 
-The immediate priorities are understanding the unusually high churn among customers with 3–4 products, addressing inactivity among customers aged 40–59, and investigating the higher churn rate in Germany.
+The analysis identified several customer groups that deserve further attention, particularly customers aged 50–59, inactive members, German customers, and customers holding three or more products.
 
-**The next step is to understand why these customers leave and test practical ways to improve retention.**
+The bank should investigate why these customers are leaving before deciding on retention strategies. Particular attention should be given to multi-product customers, customer inactivity, and the higher churn rate in Germany.
+
+Additional customer feedback, sales information, and further investigation would help explain these patterns and guide more effective customer retention efforts.
