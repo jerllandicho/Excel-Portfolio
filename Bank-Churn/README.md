@@ -320,12 +320,13 @@ However, the responsibility for analytical decisions, interpreting results, vali
 
 ---
 
+
 ## Conclusion
 
 This project demonstrates how Excel can be used to transform raw customer data into meaningful business insights.
 
-The analysis identified customer segments with significantly higher churn rates, particularly customers aged 50–59, inactive members, German customers, and customers holding three or more products.
+The analysis identified customer segments with higher churn rates, particularly customers aged 50–59, inactive members, German customers, and customers holding three or more products.
 
-Beyond identifying churn patterns, the project demonstrates the importance of validating calculations, questioning unexpected results, recognising analytical limitations, and translating findings into actionable business recommendations.
+Through data cleaning, PivotTables, formula-based cross-checks, and an interactive dashboard, I was able to identify patterns, validate findings, and translate the results into practical business recommendations.
 
-The findings provide a starting point for targeted customer retention strategies, while highlighting areas where additional data and investigation are needed before making business decisions.
+The project also highlights the importance of recognising analytical limitations and identifying where additional data is needed before making business decisions.
