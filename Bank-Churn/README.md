@@ -311,10 +311,10 @@ However, the responsibility for analytical decisions, interpreting results, vali
 
 ### Main Project Files
 
-- [Cleaning Log](Bank-Churn/Cleaning_Log.md) – Documents the data cleaning and preparation steps.
-- [Data Cross-check](Bank-Churn/Data_Crosscheck.md) – Contains the formula-based validation of PivotTable results.
-- [FAQ](Bank-Churn/FAQ.md) – Answers anticipated questions about the analysis, calculations, and limitations.
-- [Recommendations](Bank-Churn/Recommendations.md) – Provides detailed business recommendations, survey ideas, and additional data requirements.
+- [Cleaning Log](Cleaning_Log.md) – Documents the data cleaning and preparation steps.
+- [Data Cross-check](Data_Crosscheck.md) – Contains the formula-based validation of PivotTable results.
+- [FAQ](FAQ.md) – Answers anticipated questions about the analysis, calculations, and limitations.
+- [Recommendations](Recommendations.md) – Provides detailed business recommendations, survey ideas, and additional data requirements.
 
 ---
 
