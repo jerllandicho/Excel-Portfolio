@@ -81,12 +81,12 @@ See the [Cleaning Log](Cleaning_Log.md) for the documented preparation steps.
 ## Analysis Process
 
 ### 1. Data Cleaning and Preparation
-- Removed 3 duplicate rows and combined the two source sheets (`Customer_Info` and `Account_Info`) on `CustomerId`.
-- Standardised inconsistent `Geography` labels (`French` and `FRA` changed to `France`).
-- Converted `Balance` from text with a euro sign to numbers.
-- Handled 3 records with missing or placeholder values.
+- Reviewed the messy dataset (two worksheets) and its columns.
+- Removed 3 duplicate records and combined the two worksheets into one.
+- Standardised inconsistent Geography values (France appeared as `France`, `French` and `FRA`) and converted Balance from text to numbers.
 - Removed unnecessary columns (`Surname` and `EstimatedSalary`).
-- Added `Exited_numeric`, `Count`, and credit score and age brackets for analysis.
+- Added `Exited_numeric`, `Count`, and credit score and age bracket columns to support the PivotTables.
+- Compared my cleaned data with the messy file and the cleaned version provided with the project. They matched 1:1, except for three missing ages and the `HasCrCard` column, which I could not verify and took from the provided version (see the [Cleaning Log](Cleaning_Log.md)).
 
 ### 2. Exploratory Data Analysis
 - Created PivotTables and PivotCharts.
@@ -146,6 +146,7 @@ The findings should be interpreted with the following limitations in mind:
 - **Limited product information:** The dataset identifies the number of products held, not the specific products or combinations.
 - **No customer feedback:** The dataset does not explain customers' reasons for leaving.
 - **Descriptive analysis:** The project identifies differences between customer segments but does not establish independent causal relationships.
+- **Data provenance:** Three missing ages and the `HasCrCard` column could not be verified against the messy file. They were taken from the provided cleaned version. They do not affect the main findings (see the [Cleaning Log](Cleaning_Log.md)).
 
 Additional information and investigation would be needed to validate the hypotheses and recommendations.
 
@@ -183,6 +184,7 @@ I evaluated the suggestions and decided which changes to implement.
 - Identifying small sample sizes as an important limitation.
 - Building the HTML and JavaScript version of the dashboard from my Excel design, including the filter behaviour. I reviewed it and checked every number against my Excel results.
 - Suggesting improvements to chart labels, counts, and percentage formatting.
+- Comparing my cleaned dataset against the messy file and the provided cleaned version.
 
 ### Verification
 
