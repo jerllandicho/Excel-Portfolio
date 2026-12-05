@@ -23,7 +23,7 @@ Overall churn is 20.37% (2,037 of 10,000 customers). A high churn rate shows whe
 
 ---
 
-## A. Recommendations Based on the Findings
+## Recommendations Based on the Findings
 
 ### 1. Focus on Inactive Customers Aged 40–59
 
@@ -44,7 +44,7 @@ The bank could consider a re-engagement campaign for these customers. Possible a
 - Providing suitable incentives to encourage account activity.
 - Monitoring whether their account activity improves after being contacted.
 
-The goal should be to understand what these customers need, not simply to encourage them to use their accounts again. Test the campaign with a comparison group (see section D.3).
+The goal should be to understand what these customers need, not simply to encourage them to use their accounts again. Test the campaign with a comparison group (see "Test a Re-engagement Campaign" under Suggested Next Steps).
 
 ### 2. Look at Customers with Only One Product
 
@@ -139,7 +139,7 @@ The bank could maintain a simple monthly report showing customer counts and chur
 
 ---
 
-## B. Finding Out Why Customers Leave
+## Finding Out Why Customers Leave
 
 One of the biggest limitations of the current dataset is that it shows which customers left but does not explain why. To understand the reasons, the bank would need to collect feedback directly from customers.
 
@@ -188,7 +188,7 @@ For customers with multiple products, an additional question could be included: 
 
 ---
 
-## C. Additional Data That Would Improve the Analysis
+## Additional Data That Would Improve the Analysis
 
 The current dataset provides useful information about customer characteristics, but additional information would help explain the findings in more detail.
 
@@ -208,7 +208,7 @@ For example, knowing that a customer holds four products is useful, but knowing 
 
 ---
 
-## D. Suggested Next Steps
+## Suggested Next Steps
 
 Based on the findings, the next steps could follow this order.
 
@@ -250,7 +250,7 @@ Once additional data becomes available, the analysis could be updated to include
 
 ---
 
-## E. Summary
+## Summary
 
 The current analysis identifies several customer groups with higher churn, but it does not explain exactly why they leave. The most important areas to look into are:
 
