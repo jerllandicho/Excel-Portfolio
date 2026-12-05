@@ -37,6 +37,7 @@ The analysis examines customer churn across age, geography, number of products h
 | Account activity | Inactive: 26.85% · Active: 14.27% |
 | Number of products | 1 product: 27.71% · 2 products: 7.58% · 3 products: 82.71% · 4 products: 100.00% |
 | Credit score | The 350–449 credit score band has the highest churn rate at 32.97%; other bands range from 19.18% to 21.35% |
+| Inactive customers aged 40–59 | 1,769 customers, 47.1% churn, about 41% of all churners |
 
 ### Most Significant Discovery: Multi-Product Customer Churn
 
@@ -80,14 +81,17 @@ See the [Cleaning Log](Cleaning_Log.md) for the documented preparation steps.
 ## Analysis Process
 
 ### 1. Data Cleaning and Preparation
-- Reviewed the dataset and its columns.
+- Removed 3 duplicate rows and combined the two source sheets (`Customer_Info` and `Account_Info`) on `CustomerId`.
+- Standardised inconsistent `Geography` labels (`French` and `FRA` changed to `France`).
+- Converted `Balance` from text with a euro sign to numbers.
+- Handled 3 records with missing or placeholder values.
 - Removed unnecessary columns (`Surname` and `EstimatedSalary`).
-- Prepared the data for analysis in Excel.
+- Added `Exited_numeric`, `Count`, and credit score and age brackets for analysis.
 
 ### 2. Exploratory Data Analysis
 - Created PivotTables and PivotCharts.
 - Analysed churn across age, geography, product count, account activity, credit score, and tenure.
-- Compared customer segments to identify significant patterns.
+- Compared customer segments to identify notable patterns.
 
 **Churn Rate = Churned Customers / Total Customers in the Group**
 
@@ -155,7 +159,7 @@ See the [FAQ](FAQ.md) for anticipated reviewer questions and further explanation
 |---|---|
 | Excel | Data cleaning, PivotTables, PivotCharts, COUNTIF, SUMIF, XLOOKUP, data validation, slicers, and interactive dashboards |
 | Data Analytics | EDA, customer segmentation, churn analysis, data validation, analytical interpretation, and business recommendations |
-| Web Development | HTML and JavaScript for interactive dashboard development |
+| Web Dashboard | HTML/JavaScript version of the dashboard, built with Claude and verified by me against the Excel results |
 | AI-Assisted Work | Claude for analytical review, calculation auditing, and development improvements |
 
 ---
@@ -177,7 +181,7 @@ I evaluated the suggestions and decided which changes to implement.
 - Independently recalculating figures and reviewing analytical outputs.
 - Suggesting KPI and chart presentation improvements.
 - Identifying small sample sizes as an important limitation.
-- Assisting with the HTML dashboard recreation and filter behaviour.
+- Building the HTML and JavaScript version of the dashboard from my Excel design, including the filter behaviour. I reviewed it and checked every number against my Excel results.
 - Suggesting improvements to chart labels, counts, and percentage formatting.
 
 ### Verification
