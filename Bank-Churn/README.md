@@ -204,8 +204,10 @@ I did not accept figures that I could not trace back to the original dataset and
 
 ## Conclusion
 
-The analysis identified higher churn among customers aged 50–59 (56.04%), German customers (32.44%), and inactive members (26.85%), highlighting important areas for targeted retention efforts.
+Churn in this dataset is concentrated in specific groups rather than spread evenly across customers. The highest rates were among customers aged 50–59 (56.04%), inactive customers aged 40–59 (47.1%), customers in Germany (32.44%) and inactive members overall (26.85%), compared with 20.37% overall.
 
-The most concerning finding was the 85.89% combined churn rate among customers holding three or four products (82.71% and 100.00%, respectively). Despite representing only 3.26% of the customer base, this pattern should not be dismissed. It could indicate potential overselling, unsuitable product combinations, or an underlying issue in the bank's sales and retention practices. It may also serve as an early warning indicator of a broader problem requiring further investigation.
+The number of products held also showed a strong relationship with churn. Customers with two products were the most loyal (7.58%), while customers with three or four products churned at a combined rate of 85.89%. This group is small (3.26% of customers), but the pattern is consistent with overselling, unsuitable product combinations or a problem in the bank's sales and retention practices. This data cannot confirm which.
 
-Although the analysis cannot establish the causes of churn, these findings provide valuable direction for identifying potential weaknesses and improving customer retention.
+Group size matters as much as the rate: one-product customers made up 69.17% of all churners, and inactive customers aged 40–59 made up about 41%. Retention efforts should consider both churn rates and the number of customers affected.
+
+The analysis shows association, not cause. These findings show where to focus retention efforts first and where to investigate further. The next steps are to collect sales and customer feedback data and to pilot a retention offer against a comparison group (see [Recommendations](Recommendations.md)).
