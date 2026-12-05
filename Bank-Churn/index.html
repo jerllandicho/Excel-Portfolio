@@ -84,7 +84,7 @@ const NS='http://www.w3.org/2000/svg';
 function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
 function defs(s){const d=mk('defs',{},s);const p=mk('pattern',{id:'h'+s.id,width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},d);mk('rect',{width:6,height:6,fill:'var(--card)'},p);mk('rect',{width:2.5,height:6,fill:'var(--mut)'},p)}
 function bars(id,labels,data,opt){const s=$(id);s.innerHTML='';const W=480,H=244,L=52,B=46,T=20,R=8;s.setAttribute('viewBox','0 0 '+W+' '+H);defs(s);
-const vals=data.map(d=>d[1]?d[0]/d[1]:0);const m0=Math.max(.05,...vals,opt.ref||0)*1.1,st=m0>.5?.2:m0>.25?.1:.05,mx=Math.min(1,Math.ceil(m0/st)*st),bw=(W-L-R)/labels.length;
+const vals=data.map(d=>d[1]?d[0]/d[1]:0);const st=.2,mx=1,bw=(W-L-R)/labels.length;
 const y=v=>T+(H-T-B)*(1-v/mx);
 for(let v=0;v<=mx+1e-9;v+=st){mk('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'var(--grid)'},s);mk('text',{x:L-5,y:y(v)+3,'text-anchor':'end'},s).textContent=pc(v)}
 labels.forEach((lb,i)=>{const[c,n]=data[i],v=vals[i],x=L+i*bw+bw*.18,w=bw*.64,small=n<SMALL;
