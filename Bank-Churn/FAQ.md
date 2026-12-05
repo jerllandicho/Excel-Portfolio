@@ -196,6 +196,8 @@ For example, the churn rate by country was checked with:
 =SUMIF(Table1[Geography],H17,Table1[Exited_numeric])/COUNTIF(Table1[Geography],H17)
 ```
 
+Figures that are not part of the Excel formula checks, such as the gender, activity and inactive-aged-40–59 figures, were recalculated independently by Claude and are listed in the Data Cross-check.
+
 See the [Data Cross-check](Data_Crosscheck.md) for the details.
 
 ### Q19. "What data cleaning did you do?"
