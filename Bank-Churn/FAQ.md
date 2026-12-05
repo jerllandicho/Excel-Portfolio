@@ -2,79 +2,67 @@
 
 This page answers questions about the Bank Customer Churn Analysis, including the approach, findings, Excel work, and limitations.
 
-The answers are based on the analysis and calculations documented in the project README, Excel workbook, and supporting files.
+The answers are based on the project [README](README.md), the Excel workbook, and the supporting documents.
 
 ---
 
-## A. Understanding the Project
+## Understanding the Project
 
 ### Q1. "What was the main objective of this project?"
 
-The main objective was to understand which customer groups have higher churn rates and identify areas where the bank could focus its retention efforts.
+The objective was to answer one business question:
 
-I analysed 10,000 bank customers and compared churn rates across different characteristics, including:
+**What customer characteristics are associated with higher churn, and which customer segments should the bank prioritise for retention?**
+
+I analysed 10,000 bank customers and compared churn across:
 
 - Age
 - Geography
 - Gender
-- Number of products
+- Number of products held
 - Account activity
 - Credit score
 - Tenure
 - Credit card ownership
 
-The goal was to identify patterns in the data and turn those findings into practical recommendations.
-
 ### Q2. "What does customer churn mean in this analysis?"
 
-Customer churn refers to customers who have left the bank.
+Churn refers to customers who left the bank, recorded in the `Exited` column.
 
-In the dataset, this is represented by the `Exited` column:
+**Churn Rate = Churned Customers / Total Customers in the Group**
 
-- `1` means the customer left.
-- `0` means the customer remained.
+Overall, 2,037 of the 10,000 customers churned, an overall churn rate of 20.37%.
 
-Out of 10,000 customers, 2,037 had left the bank.
+### Q3. "Where does the data come from?"
 
-This gives an overall churn rate of 20.37%.
+The dataset is [Maven Analytics – Bank Customer Churn](https://mavenanalytics.io/data-playground/bank-customer-churn).
 
-### Q3. "Where did the dataset come from?"
+- **Records:** 10,000 customers
+- **Geography:** France, Germany, and Spain
+- **Data:** customer demographics, account information, and churn status
 
-The dataset source is listed in the Dataset section of the main [README](Bank-Churn/README.md).
+The dataset has no date columns, so it shows which customers left but not when.
 
-The analysis uses 10,000 customer records across three countries:
-
-- France
-- Germany
-- Spain
-
-The dataset contains customer information such as age, geography, credit score, account balance, number of products, and account activity.
-
-The source and licence should be checked before redistributing the dataset.
+See the [Cleaning Log](Cleaning_Log.md) for the documented preparation steps.
 
 ---
 
-## B. Main Findings
+## Main Findings
 
 ### Q4. "What were the most interesting findings?"
 
-The analysis revealed several differences in churn rates across customer groups.
-
-Some of the main findings were:
-
 | Factor | Finding |
 |---|---|
-| Number of products | Customers with 3 products had an 82.71% churn rate, while those with 4 products had a 100% churn rate. |
-| Age | Customers aged 50–59 had the highest churn rate at 56.04%. |
-| Geography | Germany had a 32.44% churn rate, compared with 16.15% in France and 16.67% in Spain. |
-| Account activity | Inactive members had a 26.85% churn rate, compared with 14.27% for active members. |
-| Credit score | The 350–449 credit score group had the highest churn rate at 32.97%. |
-
-These findings helped identify customer groups that may deserve closer attention when planning retention efforts.
+| Age | Customers aged 50–59 have the highest churn rate at 56.04%; customers aged 18–29 have the lowest at 7.56% |
+| Geography | Germany: 32.44% · France: 16.15% · Spain: 16.67% |
+| Account activity | Inactive: 26.85% · Active: 14.27% |
+| Number of products | 1 product: 27.71% · 2 products: 7.58% · 3 products: 82.71% · 4 products: 100.00% |
+| Credit score | The 350–449 credit score band has the highest churn rate at 32.97%; other bands range from 19.18% to 21.35% |
+| Inactive customers aged 40–59 | 1,769 customers, 47.1% churn rate, about 41% of all churners |
 
 ### Q5. "Why did customers with 3–4 products catch your attention?"
 
-This was one of the most unusual patterns in the analysis.
+This was the most significant discovery, because the relationship between products held and churn was unexpected.
 
 | Products Held | Customers | Churn Rate |
 |---|---:|---:|
@@ -83,35 +71,34 @@ This was one of the most unusual patterns in the analysis.
 | 3 | 266 | 82.71% |
 | 4 | 60 | 100.00% |
 
-Customers with 3–4 products had a combined churn rate of 85.89%.
+- Customers holding three or four products have a combined churn rate of 85.89%.
+- They represent only 3.26% of the dataset but account for 13.75% of all churners.
+- Customers holding two products have the lowest churn rate at 7.58%.
 
-Although they represent only 3.26% of all customers, they account for 13.75% of all churners.
+Customers holding more products might be expected to have a stronger relationship with the bank. Instead, the data shows much higher churn.
 
-This stood out because customers holding more products might be expected to have a stronger relationship with the bank.
+### Q6. "The 3–4 product group is small. Is that result reliable?"
 
-Instead, the data shows a much higher churn rate among customers with 3–4 products.
+The group is small, so the result should be treated with care. This is a limitation I list in the README.
 
-### Q6. "Does this mean the bank was overselling its products?"
+- 326 customers hold three or four products, and 280 of them left.
+- The 3-product group has 266 customers (220 left) and the 4-product group only 60 (all 60 left).
+- Both groups show very high churn (82.71% and 100.00%), compared with 20.37% overall, so the result does not depend on one unusual small group.
+- This is a descriptive analysis. It identifies a strong association, but it cannot establish why customers leave.
+
+For these reasons, I treat this as a pattern that warrants further investigation, not as a proven conclusion. The 4-product figure in particular should be read with caution.
+
+### Q7. "Does this mean the bank was overselling its products?"
 
 Not necessarily.
 
-The unusually high churn rate among customers with 3–4 products raised the question of whether the bank's sales approach could be contributing to customer departures.
+The pattern is consistent with overselling, unsuitable product combinations or a problem in the bank's sales and retention practices. This data cannot confirm which. It also raises the question of who sold these products, which could be an early indicator of a problem in a particular area.
 
-However, the dataset does not contain:
+The dataset does not contain salesperson, branch, sales channel, transaction history, specific products or combinations, product acquisition dates, or customer feedback. This relationship is an association, not causation, and further investigation would be needed before drawing conclusions about the sales process.
 
-- Salesperson information.
-- Branch or sales channel information.
-- Specific product names.
-- Dates when products were acquired.
-- Reasons why customers left.
+### Q8. "Why is the 1-product group also important?"
 
-Because of this, I cannot determine whether overselling was actually happening.
-
-It is simply an observation that deserves further investigation.
-
-### Q7. "Why is the 1-product group also important?"
-
-Although customers with 3–4 products have much higher churn rates, the 1-product group accounts for the largest number of customers who left.
+Customers with 3–4 products have a much higher churn rate, but the 1-product group accounts for the largest number of customers who left.
 
 | Products Held | Customers Who Churned | Share of All Churners |
 |---|---:|---:|
@@ -119,351 +106,174 @@ Although customers with 3–4 products have much higher churn rates, the 1-produ
 | 2 | 348 | 17.08% |
 | 3–4 combined | 280 | 13.75% |
 
-This shows why looking at churn rates alone is not enough.
-
-The 3–4 product group has a much higher churn rate, but the 1-product group accounts for most of the customers lost.
-
-Both groups deserve attention, although for different reasons.
+Group size matters as much as the churn rate. Retention efforts should consider both the rates and the number of customers affected.
 
 ---
 
-## C. Understanding the Other Findings
+## Other Findings
 
-### Q8. "Why do customers aged 50–59 have the highest churn rate?"
+### Q9. "Why do customers aged 50–59 have the highest churn rate?"
 
-Customers aged 50–59 have the highest churn rate in the HTML dashboard, at 56.04%.
+In the dashboard, customers aged 50–59 have the highest churn rate at 56.04%, compared with 7.56% for customers aged 18–29.
 
-This was one of the more noticeable findings because the churn rate is considerably higher than that of younger customer groups.
+The Excel workbook uses slightly different age brackets (for example 48–57, with a churn rate of 55.26%), so the exact figures differ by bracket, but the pattern is the same.
 
-However, the dataset does not explain why these customers are more likely to leave.
+The dataset cannot explain why. My recommendation is to investigate the reasons behind higher churn among customers aged 40–59, particularly those aged 50–59, and to test targeted engagement initiatives.
 
-It would be worth investigating whether their product preferences, account balances, or overall banking experience differ from those of other age groups.
+### Q10. "Why does Germany have a higher churn rate than France and Spain?"
 
-For now, the finding simply identifies an age group that deserves closer attention.
+| Country | Customers | Churn Rate |
+|---|---:|---:|
+| Germany | 2,509 | 32.44% |
+| France | 5,014 | 16.15% |
+| Spain | 2,477 | 16.67% |
 
-### Q9. "Why does Germany have a higher churn rate than France and Spain?"
+Germany has about twice the churn rate of France and Spain, and accounts for about 40% of all churners (814 of 2,037).
 
-The geographical comparison showed a noticeable difference in churn rates.
+The dataset cannot explain the difference. My recommendation is to investigate potential differences in customer experience, service quality, and market conditions in Germany.
 
-| Country | Churn Rate |
-|---|---:|
-| Germany | 32.44% |
-| France | 16.15% |
-| Spain | 16.67% |
-
-Germany has approximately twice the churn rate of France and Spain.
-
-This raises questions about what might be different about the German customer group.
-
-Possible areas to investigate include customer preferences, product combinations, service experience, and banking conditions.
-
-However, the dataset does not provide enough information to explain the difference.
-
-### Q10. "Why do inactive customers churn more?"
-
-The analysis showed that inactive customers have a higher churn rate than active customers.
+### Q11. "Why do inactive customers churn more?"
 
 | Account Activity | Churn Rate |
 |---|---:|
 | Inactive members | 26.85% |
 | Active members | 14.27% |
 
-This suggests that customers who are no longer actively using their accounts may be more likely to leave.
+Inactivity overlaps with age. Inactive customers aged 40–59 number 1,769 and have a churn rate of 47.1%. They account for about 41% of all churners (833 of 2,037).
 
-One interesting observation is the overlap between inactivity and age.
+My recommendation is to introduce re-engagement campaigns and monitor whether increased account activity is associated with improved retention.
 
-Inactive customers aged 40–59 represent 1,769 customers and have a churn rate of 47.1%.
+### Q12. "Does credit score have a major relationship with churn?"
 
-They also account for approximately 41% of all churners.
+Only in one band. The 350–449 credit score band has the highest churn rate at 32.97%, but it contains only 185 customers. The other bands range from 19.18% to 21.35%, close to the overall rate of 20.37%.
 
-This makes them a potentially important group to consider when developing customer retention strategies.
+### Q13. "What about gender, tenure, and credit card ownership?"
 
-### Q11. "Does credit score have a major relationship with churn?"
-
-The credit score comparison showed that the 350–449 group had the highest churn rate at 32.97%.
-
-However, this group contains only 185 customers.
-
-The other credit score groups have much closer churn rates, ranging from 19.18% to 21.35%.
-
-Based on these findings, credit score did not stand out as much as factors such as age, geography, number of products, and account activity.
-
-### Q12. "What about gender, tenure, and credit card ownership?"
-
-These were also included in the analysis.
-
-The gender comparison showed:
-
-- Female customers: 25.07% churn rate.
-- Male customers: 16.46% churn rate.
-
-Female customers had a higher observed churn rate in this dataset.
-
-Tenure and credit card ownership did not show particularly noticeable differences in churn.
-
-These findings were considered alongside the other customer characteristics when deciding which results to highlight.
-
-However, the analysis does not explain why these differences exist.
+- **Gender:** female customers (4,543) had a churn rate of 25.07%, compared with 16.46% for male customers (5,457). The analysis does not explain why, and gender alone should not be assumed to be the cause.
+- **Tenure:** churn rates by year of tenure ranged from 17.22% to 23.00%, with no clear trend.
+- **Credit card ownership:** customers without a credit card had a 20.81% churn rate, compared with 20.18% for those with one.
 
 ---
 
-## D. Interpreting the Results
+## Interpreting the Results
 
-### Q13. "Why did you use churn rates instead of just customer counts?"
+### Q14. "Why look at both churn rates and the number of customers?"
 
-Customer counts and churn rates provide different information.
+They show different things. A churn rate shows how likely a group is to leave, while the number of customers shows how much of the total churn the group represents.
 
-Customer counts show how many customers belong to a particular group.
+For example, 3–4 product customers have the highest rate (85.89%) but account for 13.75% of churners, whereas one-product customers have a lower rate (27.71%) but account for 69.17% of churners.
 
-Churn rates show what percentage of that group left the bank.
+### Q15. "Does a higher churn rate mean a group is causing customer churn?"
 
-For example:
+No. The analysis identifies associations, but it cannot establish why customers leave.
 
-- Customers with 3 products have an 82.71% churn rate.
-- Customers with 1 product have a 27.71% churn rate.
+The dataset has no customer feedback or reasons for leaving, so the findings are patterns to investigate, not explanations of customer behaviour.
 
-Looking only at customer counts would not show how differently these groups behave.
+### Q16. "Can these findings be used to predict which customers will leave?"
 
-Using both measurements provides a clearer picture of where churn is concentrated and how many customers are affected.
-
-### Q14. "Does a higher churn rate mean that a particular group is causing customer churn?"
-
-No.
-
-A higher churn rate only shows that a larger proportion of customers in that group left the bank.
-
-It does not establish that the characteristic itself caused customers to leave.
-
-For example, Germany has a higher churn rate than France and Spain, but the dataset does not explain why.
-
-Other customer characteristics or circumstances may be involved.
-
-The findings should therefore be treated as patterns worth investigating rather than explanations of customer behaviour.
-
-### Q15. "Can these findings be used to predict which customers will leave?"
-
-Not directly.
-
-This project focuses on analysing existing customer data and comparing churn rates across different groups.
-
-It does not build a predictive model that estimates the likelihood of an individual customer leaving.
-
-The findings can help identify groups with higher observed churn rates, but they cannot determine with certainty which individual customers will leave in the future.
-
-A predictive model would be a possible direction for a future project.
+Not directly. This project compares churn rates across groups. It does not build a predictive model for individual customers.
 
 ---
 
-## E. Excel Work and Validation
+## Excel Work and Data Preparation
 
-### Q16. "How did you analyse the data in Excel?"
+### Q17. "How did you analyse the data in Excel?"
 
-I used several Excel features to organise the data, calculate churn rates, and compare customer groups.
+- **Data cleaning and preparation** of the dataset.
+- **PivotTables and PivotCharts** to analyse churn across age, geography, product count, account activity, credit score, and tenure.
+- **COUNTIF and SUMIF** to independently verify churn calculations.
+- **XLOOKUP** to retrieve individual customer records.
+- **Data validation** to create a Customer ID dropdown.
+- **Slicers** (geography, activity and tenure) and an interactive dashboard.
 
-The main tools and features used were:
+### Q18. "How did you check that the results were correct?"
 
-- **PivotTables:** To summarise customer data and compare churn rates across different groups.
-- **COUNTIF and SUMIF:** To independently check customer counts and churn calculations.
-- **XLOOKUP:** To retrieve individual customer information.
-- **Data validation:** To create a dropdown containing Customer IDs for the customer lookup.
-- **Slicers:** To filter the dashboard by activity, geography, and tenure.
-- **Charts:** To make the findings easier to understand and compare.
+I used `COUNTIF` and `SUMIF` to independently verify the churn calculations, and compared the formula-based results against the PivotTable calculations. All checked figures matched.
 
-The Excel workbook contains the cleaned data, PivotTables, formula cross-checks, and dashboard.
-
-### Q17. "How did you check whether the PivotTable results were correct?"
-
-I used Excel formulas to check the figures produced by the PivotTables.
-
-For example, I used COUNTIF and SUMIF to independently calculate customer counts and churn rates.
-
-The churn rate was calculated using:
+For example, the churn rate by country was checked with:
 
 ```excel
 =SUMIF(Table1[Geography],H17,Table1[Exited_numeric])/COUNTIF(Table1[Geography],H17)
 ```
 
-### Q18. "Where does the data come from? Is it real?"
+See the [Data Cross-check](Data_Crosscheck.md) for the details.
 
-- The dataset is a public dataset used for learning and portfolio work.
-- It may be synthetic or simplified, so the findings describe this dataset and should not be treated as claims about a specific real bank.
-- The dataset does not contain dates, so it shows which customers had left but not when they left.
-- Churn is identified using the `Exited` column.
+### Q19. "What data cleaning did you do?"
 
-### Q19. "Why did you remove the Surname column?"
+I compared my cleaned dataset against the original messy file. The main changes were:
 
-- Surname was not needed for the churn analysis.
-- `CustomerId` already identifies each customer uniquely.
-- Removing Surname also avoided including unnecessary personal information in the public GitHub repository.
-- The column contained three blank values, which did not need to be filled in because the column was removed.
-
-### Q20. "What would you do next?"
-
-Based on the findings, I would:
-
-- Investigate why customers with 3–4 products have such high churn rates.
-- Look into why inactive customers aged 40–59 have a higher churn rate.
-- Understand why Germany has a higher churn rate than France and Spain.
-- Explore ways to retain the large number of customers holding only one product.
-- Collect customer feedback to better understand why people leave.
-
-More details are available in [Recommendations](Recommendations.md).
-
-### Q21. "What are the limitations of this analysis?"
-
-- The analysis shows patterns and relationships in the data, but it does not prove what causes customers to leave.
-- The dataset does not contain dates, so changes in churn over time cannot be examined.
-- The 3-product group (266 customers) and 4-product group (60 customers) are relatively small compared with the other groups.
-- The dataset does not include salesperson information, specific product types, or reasons for leaving.
-- The findings are based on one dataset and do not include comparisons with other banks.
-
-### Q22. "Why are some columns missing from the cleaned dataset?"
-
-- `Surname` was removed because it was not needed for the analysis and `CustomerId` already identifies each customer.
-- `EstimatedSalary` was removed because it was not used in the analysis and contained placeholder values.
-- The remaining columns were kept because they were relevant to the churn analysis or supported the PivotTables and dashboard.
-
-See the [Cleaning Log](Bank-Churn/Cleaning_Log.md) for the full explanation.
-
-### Q23. "Did the cleaning process change the original customer data?"
-
-- Duplicate records were removed, the two worksheets were combined, and inconsistent Geography values were standardised.
-- Balance values were converted from text into numbers.
+- Duplicate records were removed and the two worksheets were combined.
+- Inconsistent Geography values were standardised.
+- Balance values were converted from text to numbers, and Age to whole numbers.
 - Surname and EstimatedSalary were removed.
-- Age was converted into whole numbers.
-- The `Exited` field was prepared with readable Yes/No labels while keeping a numerical copy for calculations.
-- The original values of CreditScore, Gender, Tenure, Balance, NumOfProducts, IsActiveMember and Exited were checked against the cleaned dataset.
-- The comparison confirmed that these values matched the original records.
+- `Exited` was given readable Yes/No labels, with a numerical copy kept for calculations.
 
-See the [Cleaning Log](Bank-Churn/Cleaning_Log.md) for the cleaning steps and final checks.
+The original values of CreditScore, Gender, Tenure, Balance, NumOfProducts, IsActiveMember and Exited were checked against the cleaned dataset, and they matched. See the [Cleaning Log](Cleaning_Log.md) for each step and the reasons.
+
+### Q20. "Why were Surname and EstimatedSalary removed?"
+
+- **Surname:**
+  - It was not needed for the churn analysis.
+  - `CustomerId` already identifies each customer uniquely, and is complete.
+  - Surname contained three blank values.
+  - Removing it also avoids publishing unnecessary personal information in a public repository.
+- **EstimatedSalary:** it was not used in the analysis and contained placeholder values.
+
+### Q21. "Why is there both an Excel dashboard and an HTML dashboard?"
+
+The Excel dashboard is the original, with KPI cards, churn analysis charts, and geography, activity and tenure slicers.
+
+The HTML and JavaScript version recreates it as an interactive web version, with the same analysis and corresponding filters.
+
+### Q22. "Did you use AI in this project?"
+
+Yes. After completing the Excel analysis and dashboard, I used Claude (Anthropic's AI assistant) to review the workbook, check calculations, and suggest improvements. I evaluated the suggestions and decided which changes to implement.
+
+- **My contributions:** data cleaning and preparation, PivotTables and exploratory analysis, formula-based validation, the Excel dashboard, and the interpretation of findings and recommendations.
+- **AI contributions:** recalculating figures independently, suggesting chart and KPI improvements, identifying small sample sizes as a limitation, and assisting with the HTML dashboard and its filter behaviour.
+- **Verification:** every figure on the HTML dashboard was compared against the Excel PivotTables and formula-based cross-checks. I did not accept figures that I could not trace back to the original dataset and Excel analysis.
+
 ---
 
-## G. Limitations and Recommendations
+## Limitations and Next Steps
 
-### Q24. "What are the limitations of this analysis?"
+### Q23. "What are the limitations of this analysis?"
 
-There are several things the dataset cannot tell us.
+- **Small customer segments:** the three-product group contains 266 customers, and the four-product group only 60.
+- **Correlation vs. causation:** the analysis identifies associations but cannot establish why customers leave.
+- **Limited sales information:** no salesperson, branch, sales channel, or transaction history is available.
+- **Limited product information:** the dataset shows the number of products held, not the specific products or combinations.
+- **No customer feedback:** the dataset does not explain customers' reasons for leaving.
+- **No time dimension:** there are no dates, so changes in churn over time cannot be examined.
+- **One dataset:** the findings describe this dataset and may not apply to other banks or markets.
+- **Descriptive analysis:** the project identifies differences between customer segments but does not establish independent causal relationships.
 
-**No information about why customers left**
+### Q24. "What recommendations came from the analysis?"
 
-The dataset shows which customers exited, but it does not contain their reasons for leaving.
+1. **Customers aged 40–59:** investigate the reasons behind higher churn and test targeted engagement initiatives, particularly for customers aged 50–59.
+2. **Inactive customers:** introduce re-engagement campaigns and monitor whether increased account activity is associated with improved retention.
+3. **Geographic differences:** investigate potential differences in customer experience, service quality, and market conditions in Germany.
+4. **Multi-product customers:** investigate product combinations, acquisition practices, sales channels, and customer feedback to understand the unusually high churn among customers holding three or more products.
+5. **Retention initiatives:** test proposed strategies through a pilot programme with an untouched comparison group before wider implementation.
 
-This means I can identify patterns but cannot explain the actual reasons behind customer churn.
+See [Recommendations](Recommendations.md) for additional recommendations, survey ideas, and data requirements.
 
-**No sales information**
+### Q25. "What is the biggest takeaway from this project?"
 
-The dataset does not include salesperson, branch, sales channel, or product acquisition details.
+Churn in this dataset is concentrated in specific groups rather than spread evenly across customers.
 
-Because of this, I cannot determine whether the high churn among customers with 3–4 products is related to the bank's sales practices.
+The highest rates were among customers aged 50–59 (56.04%), inactive customers aged 40–59 (47.1%), customers in Germany (32.44%) and inactive members overall (26.85%), compared with 20.37% overall. Customers holding three or four products churned at a combined rate of 85.89%.
 
-**Small customer groups**
+The analysis shows association, not cause. The next steps are to collect sales and customer feedback data and to pilot a retention offer against a comparison group.
 
-The 3-product group contains 266 customers, while the 4-product group contains only 60.
+---
 
-Their churn rates are unusually high, but the smaller group sizes should be kept in mind when interpreting the results.
+## Related Documents
 
-**No time dimension**
-
-The dataset does not contain dates showing when customers joined or left.
-
-Therefore, I cannot analyse changes in churn over time or identify seasonal patterns.
-
-**Limited dataset**
-
-The analysis uses one public dataset covering 10,000 customers across three countries.
-
-The findings describe this dataset and may not represent customer behaviour in other banks or markets.
-
-### Q25. "What recommendations came from the analysis?"
-
-The findings led to several recommendations.
-
-**Focus on inactive customers aged 40–59**
-
-This group has a churn rate of 47.1% and represents approximately 41% of all churners.
-
-The bank could consider re-engagement offers or other ways to encourage these customers to use their accounts again.
-
-**Investigate customers with 3–4 products**
-
-Their unusually high churn rates deserve further investigation.
-
-The bank could:
-
-- Review how these customers acquired their products.
-- Examine whether products were bundled or sold together.
-- Collect feedback from customers who left.
-- Check whether particular sales channels or branches have higher concentrations of these customers.
-
-**Look into the Germany results**
-
-Germany has a churn rate of 32.44%, compared with approximately 16% in France and Spain.
-
-The bank could investigate whether differences in customer experience, product offerings, or other local conditions might help explain the pattern.
-
-**Review the 1-product customer group**
-
-This group accounts for 69.17% of all churners.
-
-The bank could explore suitable additional products or services for these customers, provided they meet their actual needs.
-
-The goal should be to improve customer retention rather than simply increase the number of products held.
-
-**Test retention offers before implementing them widely**
-
-Any proposed retention strategy should first be tested with a small group of customers.
-
-The results can then be compared against a group that did not receive the offer to see whether the strategy actually helped.
-
-More details are available in [Recommendations](Recommendations.md).
-
-### Q26. "What additional data would make this analysis better?"
-
-Additional information would help explain the patterns found in the current dataset.
-
-Some useful additions would be:
-
-| Additional Data | Why It Would Help |
+| File | Description |
 |---|---|
-| Reason for leaving | Helps understand why customers decided to leave. |
-| Product names and types | Shows which products are associated with higher churn. |
-| Product acquisition dates | Helps identify whether customers leave shortly after acquiring products. |
-| Salesperson information | Helps investigate whether certain sales patterns are associated with churn. |
-| Branch and sales channel | Allows comparisons across different branches and sales channels. |
-| Customer feedback | Provides direct insight into customer experiences and concerns. |
-| Account activity history | Helps identify changes in customer engagement before leaving. |
-| Customer join and exit dates | Allows churn trends to be monitored over time. |
-
-Having these details would make it easier to investigate the reasons behind the findings rather than relying only on customer characteristics.
-
-### Q27. "What would you improve or explore in a future project?"
-
-There are several directions I would consider.
-
-- **More detailed customer segmentation:** Compare combinations of customer characteristics to identify other groups with high churn.
-- **Time-based analysis:** Examine when customers leave and whether churn changes over time, provided date information is available.
-- **Customer feedback analysis:** Include survey responses or exit reasons to better understand customer decisions.
-- **Sales analysis:** Investigate the relationship between product acquisition, sales practices, and customer departures.
-- **Churn prediction:** Explore whether customer information can be used to build a model that estimates the likelihood of future churn.
-
-These are possible extensions of the current project, not work completed as part of this analysis.
-
----
-
-## H. Final Thoughts
-
-### Q28. "What is the biggest takeaway from this project?"
-
-The biggest takeaway is that customer churn is not evenly distributed across all customer groups.
-
-Some groups have noticeably higher churn rates than others.
-
-The most interesting finding was the unusually high churn among customers with 3–4 products. However, the 1-product group accounts for the largest share of customers who left.
-
-The analysis also highlighted inactive customers aged 40–59 and customers in Germany as groups worth investigating.
-
-More importantly, the project showed me that analysing data is not just about calculating percentages or creating charts.
-
-It is also about asking questions, checking whether the numbers are correct, recognising patterns, and understanding what the available data can and cannot tell us.
-
-The findings provide a starting point for further investigation and possible improvements in customer retention.
+| [README](README.md) | Full project overview and analysis |
+| [Summary](Summary.md) | Overview of the analysis and main findings |
+| [Cleaning Log](Cleaning_Log.md) | Data cleaning and preparation steps |
+| [Data Cross-check](Data_Crosscheck.md) | Formula-based validation of PivotTable results |
+| [Recommendations](Recommendations.md) | Detailed recommendations, survey ideas, and additional data requirements |
