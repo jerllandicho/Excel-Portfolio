@@ -253,6 +253,7 @@ Yes. After completing the Excel analysis and dashboard, I used Claude (Anthropic
 - **No time dimension:** there are no dates, so changes in churn over time cannot be examined.
 - **One dataset:** the findings describe this dataset and may not apply to other banks or markets.
 - **Descriptive analysis:** the project identifies differences between customer segments but does not establish independent causal relationships.
+- **Data provenance:** three missing ages and the `HasCrCard` column could not be verified against the messy file, and were taken from the provided cleaned version. They do not affect the main findings.
 
 ### Q24. "What recommendations came from the analysis?"
 
