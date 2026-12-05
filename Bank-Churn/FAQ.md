@@ -151,7 +151,7 @@ Only in one band. The 350–449 credit score band has the highest churn rate at 
 
 - **Gender:** female customers (4,543) had a churn rate of 25.07%, compared with 16.46% for male customers (5,457). The analysis does not explain why, and gender alone should not be assumed to be the cause.
 - **Tenure:** churn rates by year of tenure ranged from 17.22% to 23.00%, with no clear trend.
-- **Credit card ownership:** customers without a credit card had a 20.81% churn rate, compared with 20.18% for those with one.
+- **Credit card ownership:** customers without a credit card had a 20.81% churn rate, compared with 20.18% for those with one. These values come from the provided cleaned version of the data, because the column in the messy file could not be verified (see the [Cleaning Log](Cleaning_Log.md)).
 
 ---
 
@@ -200,24 +200,30 @@ See the [Data Cross-check](Data_Crosscheck.md) for the details.
 
 ### Q19. "What data cleaning did you do?"
 
-I compared my cleaned dataset against the original messy file. The main changes were:
+I cleaned the messy file myself, then compared my result with the messy file and with the cleaned version provided with the project. The main steps were:
 
-- Duplicate records were removed and the two worksheets were combined.
-- Inconsistent Geography values were standardised.
-- Balance values were converted from text to numbers, and Age to whole numbers.
-- Surname and EstimatedSalary were removed.
-- `Exited` was given readable Yes/No labels, with a numerical copy kept for calculations.
+- Removed 3 duplicate records and combined the two worksheets.
+- Standardised inconsistent Geography values.
+- Converted Balance values from text to numbers, and Age to whole numbers.
+- Removed Surname and EstimatedSalary.
+- Gave `Exited` readable Yes/No labels, with a numerical copy kept for calculations.
+- Added helper columns (`Count`, credit score and age brackets).
 
-The original values of CreditScore, Gender, Tenure, Balance, NumOfProducts, IsActiveMember and Exited were checked against the cleaned dataset, and they matched. See the [Cleaning Log](Cleaning_Log.md) for each step and the reasons.
+My cleaned data matched the provided cleaned version 1:1, with two exceptions I could not verify myself:
+
+- **Three missing ages:** these were blank in the messy file, so I used the ages from the provided version.
+- **`HasCrCard`:** in the messy file this column is identical to `IsActiveMember`, so I used the values from the provided version. It is not used in the dashboard or the main findings.
+
+The values of CreditScore, Gender, Tenure, Balance, NumOfProducts, IsActiveMember and Exited matched the original file exactly. See the [Cleaning Log](Cleaning_Log.md) for each step and the reasons.
 
 ### Q20. "Why were Surname and EstimatedSalary removed?"
 
 - **Surname:**
   - It was not needed for the churn analysis.
   - `CustomerId` already identifies each customer uniquely, and is complete.
-  - Surname contained three blank values.
+  - Surname contained 3 blank values, and 92 surnames had encoding errors (a `?` in place of accented letters).
   - Removing it also avoids publishing unnecessary personal information in a public repository.
-- **EstimatedSalary:** it was not used in the analysis and contained placeholder values.
+- **EstimatedSalary:** it was not used in the analysis, it was stored as text, and 3 customers had the placeholder value `-€999999` instead of a real salary.
 
 ### Q21. "Why is there both an Excel dashboard and an HTML dashboard?"
 
