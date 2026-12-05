@@ -1,60 +1,46 @@
-
 # Bank Customer Churn Analysis (Excel)
 
-An end-to-end Excel data analytics project analysing 10,000 bank customers to identify churn patterns, understand customer behaviour, and develop data-driven retention recommendations.
+An end-to-end data analytics project analysing 10,000 bank customers to identify churn patterns, understand customer behaviour, and develop data-driven retention recommendations.
 
-The project includes data cleaning, exploratory data analysis using PivotTables, formula-based validation, and an interactive Excel dashboard. An additional HTML version of the dashboard is also available for online viewing.
+The project includes data cleaning, exploratory data analysis (EDA), PivotTables, formula-based validation, and interactive dashboard development using Excel. An additional HTML and JavaScript version of the dashboard is also available.
 
-**Key Result:** 2,037 out of 10,000 customers (20.37%) have left the bank.
+**Overall Churn Rate: 20.37% (2,037 out of 10,000 customers)**
 
-**Read the Summary:** [Click here](Summary.md) 
+**Read the [Project Summary](Summary.md) for a concise overview of the analysis and key findings.**
 
 ## Dashboard
-<img width="1077" height="969" alt="image" src="https://github.com/user-attachments/assets/e11da62c-d3e4-4be6-9fbc-9ddc25d12159" />
 
-*(Rebuilt in HTML from the Excel analysis, with the same filters.)*
+### [Interactive HTML Dashboard](https://jerllandicho.github.io/Excel-Portfolio/Bank-Churn/)
 
-**Explore the Project:** [View Interactive Dashboard](https://jerllandicho.github.io/Excel-Portfolio/Bank-Churn/)
+<img width="1077" height="969" alt="Interactive Bank Customer Churn Dashboard" src="https://github.com/user-attachments/assets/e11da62c-d3e4-4be6-9fbc-9ddc25d12159" />
+
+### Excel Dashboard
+
+<img width="1046" height="899" alt="Excel Bank Customer Churn Dashboard" src="https://github.com/user-attachments/assets/58250777-9209-44d1-ae16-38273fdcd059" />
+
+The dashboards provide KPI cards, churn analysis charts, and interactive filters for exploring customer segments.
 
 ---
-## Business Question and Context
 
-**Main Question:** What drives customer churn, and which customers should the bank focus on retaining?
+## Business Question
 
-### Business Context
+**What customer characteristics are associated with higher churn, and which customer segments should the bank prioritise for retention?**
 
-- 2,037 of 10,000 customers (20.37%) in the dataset have left the bank.
-- Customer churn can result in lost revenue and increased customer acquisition costs.
-- Understanding which customer segments have higher churn rates can help the bank develop more targeted retention strategies.
-
-The analysis examines churn patterns across age, geography, number of products, account activity, credit score, and other customer characteristics to identify where churn is concentrated.
+The analysis examines customer churn across age, geography, number of products held, account activity, credit score, and tenure.
 
 ## Key Findings
 
-The analysis identified several customer segments with noticeably different churn rates.
-
 | Factor | Finding |
 |---|---|
-| Number of products | 1 product: 27.71% · 2 products: 7.58% · 3 products: 82.71% · 4 products: 100.00% |
-| Age | Highest churn among customers aged 50–59 (56.04%); lowest among customers aged 18–29 (7.56%) |
+| Age | Customers aged 50–59 have the highest churn rate at 56.04%; customers aged 18–29 have the lowest at 7.56% |
 | Geography | Germany: 32.44% · France: 16.15% · Spain: 16.67% |
-| Account activity | Inactive members: 26.85% · Active members: 14.27% |
-| Credit score | Highest churn in the 350–449 credit score band (32.97%); other bands range from 19.18% to 21.35% |
+| Account activity | Inactive: 26.85% · Active: 14.27% |
+| Number of products | 1 product: 27.71% · 2 products: 7.58% · 3 products: 82.71% · 4 products: 100.00% |
+| Credit score | The 350–449 credit score band has the highest churn rate at 32.97%; other bands range from 19.18% to 21.35% |
 
-**Notable observations:**
+### Most Significant Discovery: Multi-Product Customer Churn
 
-- Customers aged 50–59 have a considerably higher churn rate than younger customers.
-- German customers leave at approximately twice the rate of customers in France and Spain.
-- Inactive members have a higher churn rate than active members.
-- Customers holding 3–4 products have particularly high churn rates, which warrants further investigation.
-
-## Additional Business Observation: Is Multi-Product Adoption Associated with Higher Churn?
-
-This was a separate question that emerged during the analysis, rather than the original focus of the project.
-
-> Are customers being encouraged to take on more banking products than they actually need? Could this be an indication of a potential issue in the sales process?
-
-The number of products held showed an unexpected relationship with customer churn.
+An unexpected relationship emerged between the number of products held and customer churn.
 
 | Products Held | Customers | Churn Rate |
 |---|---:|---:|
@@ -63,270 +49,163 @@ The number of products held showed an unexpected relationship with customer chur
 | 3 | 266 | 82.71% |
 | 4 | 60 | 100.00% |
 
-### What Stood Out
+**What stood out:**
 
-- Customers holding 3–4 products have a combined churn rate of 85.89%.
-- These customers represent only 3.26% of the dataset but account for 13.75% of all churners.
+- Customers holding three or four products have a combined churn rate of 85.89%.
+- They represent only 3.26% of the dataset but account for 13.75% of all churners.
 - Customers holding two products have the lowest churn rate at 7.58%.
 
-This pattern raises a question about whether multi-product sales practices are contributing to customer dissatisfaction.
+This raises a potential business question: could certain multi-product acquisition practices be associated with customer dissatisfaction?
 
-However, the data shows an association, not a cause. It does not identify who sold the products, which products customers held, or why they eventually left.
+The dataset does not contain salesperson, sales channel, specific product combinations, or customer feedback. Therefore, this relationship indicates an association, not causation. Further investigation would be necessary before drawing conclusions about the sales process.
 
-Further investigation would be needed before drawing conclusions about the sales process.
+---
 
 ## Dataset
 
-- **Total records:** 10,000 customers
-- **Geographical coverage:** France, Germany, and Spain
-- **Data type:** Customer demographics, account information, and churn status
+- **Records:** 10,000 customers
+- **Geography:** France, Germany, and Spain
+- **Data:** Customer demographics, account information, and churn status
 
-### Relevant Columns
-
-- `CustomerId`
-- `CreditScore`
-- `Geography`
-- `Gender`
-- `Age`
-- `Tenure`
-- `Balance`
-- `NumOfProducts`
-- `HasCrCard`
-- `IsActiveMember`
-- `Exited`
+Relevant columns include `CustomerId`, `CreditScore`, `Geography`, `Gender`, `Age`, `Tenure`, `Balance`, `NumOfProducts`, `HasCrCard`, `IsActiveMember`, and `Exited`.
 
 `Surname` and `EstimatedSalary` were removed during data preparation.
 
-See the [Cleaning Log](Cleaning_Log.md) for the documented cleaning steps.
+**Source:** [Maven Analytics – Bank Customer Churn](https://mavenanalytics.io/data-playground/bank-customer-churn)
 
-**Dataset Source:** [Maven Analytics](https://mavenanalytics.io/data-playground/bank-customer-churn)
+See the [Cleaning Log](Cleaning_Log.md) for the documented preparation steps.
+
+---
 
 ## Analysis Process
 
-The project followed these steps:
-
-### Data Cleaning and Preparation
-
+### 1. Data Cleaning and Preparation
 - Reviewed the dataset and its columns.
 - Removed unnecessary columns (`Surname` and `EstimatedSalary`).
 - Prepared the data for analysis in Excel.
 
-See: [Cleaning Log](Cleaning_Log.md)
+### 2. Exploratory Data Analysis
+- Created PivotTables and PivotCharts.
+- Analysed churn across age, geography, product count, account activity, credit score, and tenure.
+- Compared customer segments to identify significant patterns.
 
-### Exploratory Data Analysis (EDA)
+**Churn Rate = Churned Customers / Total Customers in the Group**
 
-- Created PivotTables to analyse customer churn across different variables.
-- Examined churn rates by age, geography, number of products, account activity, credit score, and tenure.
-- Compared customer segments to identify patterns and areas requiring further investigation.
+### 3. Data Validation
+- Used `COUNTIF` and `SUMIF` to independently verify churn calculations.
+- Used `XLOOKUP` for individual customer record retrieval.
+- Created a Customer ID dropdown using data validation.
+- Compared formula-based results against PivotTable calculations.
 
-**Churn Rate Calculation:**
-
-Churn rate = Churned customers ÷ Total customers in the group
-
-### Data Validation and Cross-checking
-
-- Verified PivotTable results using COUNTIF and SUMIF.
-- Used XLOOKUP for individual customer record lookup.
-- Added a data-validation dropdown for Customer ID selection.
-- Compared formula results against PivotTable calculations.
-
-All checked figures matched.
+**Validation Result:** All checked figures matched.
 
 See: [Data Cross-check](Data_Crosscheck.md)
 
-### Excel Dashboard Development
-
-<img width="1046" height="899" alt="image" src="https://github.com/user-attachments/assets/58250777-9209-44d1-ae16-38273fdcd059" />
-
-Created an interactive dashboard featuring:
-
-- Overall KPI cards
-- Customer churn analysis charts
-- Geography, activity, and tenure slicers
-- Dynamic charts that respond to slicer selections
-
-### HTML Dashboard
-
-Recreated the Excel dashboard as an interactive web version using HTML and JavaScript.
-
-The web version uses the same analysis and provides matching filters for exploring customer segments.
-
-To access, go to the first part of this documentation then go to "Explore the Project".
-
-## Data Cross-check
-
-To improve the reliability of the analysis, PivotTable results were independently checked using Excel formulas.
-
-### Customer Lookup (XLOOKUP)
-
-Created a customer lookup using XLOOKUP and a data-validation dropdown containing every Customer ID.
-
-The formula retrieves the selected customer's information from the dataset.
-
-```excel
-=XLOOKUP(J7,Table1[CustomerId],CHOOSE({1,2,3,4,5,6,7,8,9},Table1[CreditScore],Table1[Geography],Table1[Gender],Table1[Age],Table1[Tenure],Table1[Balance],Table1[NumOfProducts],Table1[IsActiveMember],Table1[Exited]))
-```
-
-### Churn Rate Calculation (COUNTIF and SUMIF)
-
-Used SUMIF to calculate churned customers within each group and COUNTIF to calculate the total number of customers in that group.
-
-```excel
-=SUMIF(Table1[Geography],H17,Table1[Exited_numeric])/COUNTIF(Table1[Geography],H17)
-```
-
-The formula was used to independently verify the churn rates generated by the PivotTables.
-
-**Validation Result:** All checked figures matched the PivotTable results.
-
-Full documentation: [Data Cross-check](Data_Crosscheck.md)
-
-![Data Crosscheck](images/data-crosscheck.png)
-
-## Business Recommendations
-
-Based on the findings, the following actions could be considered:
-
-### Prioritise Customers Aged 40–59
-
-- Investigate the reasons behind higher churn among older customers.
-- Develop targeted engagement and retention initiatives.
-- Test whether personalised services or relevant offers improve retention.
-
-### Re-engage Inactive Customers
-
-- Identify customers who have become less active.
-- Introduce targeted re-engagement campaigns.
-- Monitor whether increased account activity is associated with improved retention.
-
-### Investigate Geographic Differences
-
-- Examine why German customers have a churn rate of 32.44%, compared with approximately 16% in France and Spain.
-- Investigate possible differences in customer experience, service quality, and market conditions.
-
-### Review Multi-Product Customer Churn
-
-Customers holding three or more products have an unusually high churn rate. Further investigation is recommended.
-
-Suggested actions:
-
-- Collect salesperson, branch, and sales channel information, including when each product was sold.
-- Review the sales process for customers who acquired three or more products, including whether products were bundled or incentivised.
-- Interview or survey customers who left after acquiring multiple products.
-- Monitor the churn rate of customers holding three or more products monthly as an early-warning indicator.
-
-### Validate Retention Strategies
-
-Before implementing retention initiatives across the entire customer base, test proposed offers through a pilot programme with an untouched comparison group.
-
-This would help determine whether the interventions actually improve customer retention.
-
-For the full recommendations, survey ideas, and additional data requirements, see [Recommendations](Recommendations.md).
-
-## Limitations
-
-Several limitations should be considered when interpreting the findings:
-
-- **Small customer segments:** The 3-product group contains 266 customers, while the 4-product group contains only 60. Their high churn rates should be interpreted with caution.
-- **Correlation vs. causation:** The analysis identifies relationships between customer characteristics and churn but cannot establish what caused customers to leave.
-- **Limited sales information:** The dataset does not contain salesperson, branch, sales channel, or transaction history.
-- **Limited product information:** The dataset only provides the number of products held, not the specific products or their individual characteristics.
-- **No customer feedback:** There is no direct information about why customers decided to leave.
-
-Additional data and investigation would be needed to validate the hypotheses and recommendations.
-
-For anticipated reviewer questions and further explanations, see the [FAQ](FAQ.md).
-
-## Skills Demonstrated
-
-### Excel
-
-- Data cleaning and preparation
-- PivotTables and PivotCharts
-- Excel formulas: COUNTIF, SUMIF, XLOOKUP
-- Data validation and dropdown lists
-- Interactive dashboards and slicers
-- KPI development and reporting
-
-### Data Analytics
-
-- Exploratory Data Analysis (EDA)
-- Customer segmentation
-- Churn rate analysis
-- Data validation and accuracy checks
-- Business insights and recommendations
-- Analytical interpretation and limitations
-
-### Additional Tools
-
-- HTML and JavaScript for interactive dashboard development
-- Claude for AI-assisted review and improvements
-
-## AI-Assisted Review and Improvements
-
-After completing the Excel analysis and dashboard, I used Claude (Anthropic's AI assistant) to review the workbook and dashboard screenshots, independently check calculations, and suggest improvements.
-
-I evaluated each suggestion, tested it against the data, and decided which changes to implement.
-
-### What I Built Myself
-
-- Data cleaning and preparation
-- PivotTables and exploratory analysis
-- Formula-based cross-checking
-- Excel dashboard and visualisations
-- Interpretation of findings and business recommendations
-
-### AI Contributions
-
-| Area | AI Contribution | My Decision |
-|---|---|---|
-| Audit | Independently recalculated figures and reviewed the PivotTables and dashboard | Retained the results after verification |
-| KPI cards | Suggested making KPI cards static to represent overall figures | Applied |
-| Charts | Suggested replacing the tenure chart with an age chart and identified overlapping labels | Applied and corrected the labels |
-| Chart titles and labels | Suggested clearer titles and removing overlapping data labels | Applied selectively |
-| Small groups | Highlighted the small sample sizes of the 3- and 4-product groups | Added to Limitations |
-| HTML dashboard | Helped rebuild the Excel dashboard as an interactive web version | Reviewed figures against Excel results |
-| Filter behaviour | Suggested filter interactions using replacement on click and combination with Ctrl/Cmd + click | Requested and applied |
-| Count and rate view | Added customer counts and churned customer counts beneath each chart | Requested and applied |
-| Formatting | Standardised percentage formatting to two decimal places | Requested and applied |
-
-### How I Verified the AI's Work
-
-Every figure displayed on the HTML dashboard was compared against the Excel PivotTables and formula-based cross-checks.
-
-I did not accept any figure that I could not trace back to the original dataset and Excel analysis.
-
-### What I Learned
-
-AI can be useful for auditing calculations, identifying presentation issues, and accelerating development.
-
-However, the responsibility for analytical decisions, interpreting results, validating outputs, and making recommendations remains with the analyst.
-
-## Tools and Technologies
-
-| Tool | Purpose |
-|---|---|
-| Microsoft Excel | Data cleaning, analysis, formulas, PivotTables, and dashboard development |
-| HTML | Web dashboard structure |
-| JavaScript | Interactive dashboard functionality |
-| Claude | AI-assisted review, auditing, and development improvements |
-
-### Main Project Files
-
-- [Cleaning Log](Cleaning_Log.md) – Documents the data cleaning and preparation steps.
-- [Data Cross-check](Data_Crosscheck.md) – Contains the formula-based validation of PivotTable results.
-- [FAQ](FAQ.md) – Answers anticipated questions about the analysis, calculations, and limitations.
-- [Recommendations](Recommendations.md) – Provides detailed business recommendations, survey ideas, and additional data requirements.
+### 4. Dashboard Development
+
+**Excel:**
+- KPI cards and churn analysis charts.
+- Geography, activity, and tenure slicers.
+- Dynamic charts responding to slicer selections.
+
+**HTML and JavaScript:**
+- Recreated the Excel dashboard as an interactive web version.
+- Maintained the same analysis and corresponding filters.
 
 ---
 
+## Business Recommendations
+
+Based on the observed patterns, the following actions could be considered:
+
+1. **Customers aged 40–59:** Investigate the reasons behind higher churn and test targeted engagement initiatives, particularly for customers aged 50–59.
+
+2. **Inactive customers:** Introduce re-engagement campaigns and monitor whether increased account activity is associated with improved retention.
+
+3. **Geographic differences:** Investigate potential differences in customer experience, service quality, and market conditions in Germany.
+
+4. **Multi-product customers:** Investigate product combinations, acquisition practices, sales channels, and customer feedback to understand the unusually high churn among customers holding three or more products.
+
+5. **Retention initiatives:** Test proposed strategies through a pilot programme with an untouched comparison group before wider implementation.
+
+See [Recommendations](Recommendations.md) for additional recommendations, survey ideas, and data requirements.
+
+---
+
+## Limitations
+
+The findings should be interpreted with the following limitations in mind:
+
+- **Small customer segments:** The three-product group contains 266 customers, while the four-product group contains only 60. Their high churn rates warrant further investigation.
+- **Correlation vs. causation:** The analysis identifies associations but cannot establish why customers leave.
+- **Limited sales information:** No salesperson, branch, sales channel, or transaction history is available.
+- **Limited product information:** The dataset identifies the number of products held, not the specific products or combinations.
+- **No customer feedback:** The dataset does not explain customers' reasons for leaving.
+- **Descriptive analysis:** The project identifies differences between customer segments but does not establish independent causal relationships.
+
+Additional information and investigation would be needed to validate the hypotheses and recommendations.
+
+See the [FAQ](FAQ.md) for anticipated reviewer questions and further explanations.
+
+---
+
+## Skills and Tools Demonstrated
+
+| Category | Skills and Technologies |
+|---|---|
+| Excel | Data cleaning, PivotTables, PivotCharts, COUNTIF, SUMIF, XLOOKUP, data validation, slicers, and interactive dashboards |
+| Data Analytics | EDA, customer segmentation, churn analysis, data validation, analytical interpretation, and business recommendations |
+| Web Development | HTML and JavaScript for interactive dashboard development |
+| AI-Assisted Work | Claude for analytical review, calculation auditing, and development improvements |
+
+---
+
+## AI-Assisted Review
+
+After completing the Excel analysis and dashboard, I used Claude (Anthropic's AI assistant) to review the workbook, check calculations, and suggest improvements.
+
+I evaluated the suggestions and decided which changes to implement.
+
+### My Contributions
+- Data cleaning and preparation.
+- PivotTables and exploratory analysis.
+- Formula-based validation.
+- Excel dashboard and visualisations.
+- Interpretation of findings and business recommendations.
+
+### AI Contributions
+- Independently recalculating figures and reviewing analytical outputs.
+- Suggesting KPI and chart presentation improvements.
+- Identifying small sample sizes as an important limitation.
+- Assisting with the HTML dashboard recreation and filter behaviour.
+- Suggesting improvements to chart labels, counts, and percentage formatting.
+
+### Verification
+
+Every figure displayed on the HTML dashboard was compared against the Excel PivotTables and formula-based cross-checks.
+
+I did not accept figures that I could not trace back to the original dataset and Excel analysis.
+
+**Key Learning:** AI can accelerate analytical review and development, but responsibility for validating results, interpreting findings, and making business decisions remains with the analyst.
+
+---
+
+## Supporting Project Documentation
+
+| File | Description |
+|---|---|
+| [Summary](Summary.md) | Overview of the analysis and main findings |
+| [Cleaning Log](Cleaning_Log.md) | Data cleaning and preparation steps |
+| [Data Cross-check](Data_Crosscheck.md) | Formula-based validation of PivotTable results |
+| [Recommendations](Recommendations.md) | Detailed recommendations, survey ideas, and additional data requirements |
+| [FAQ](FAQ.md) | Answers to anticipated questions about the analysis and its limitations |
+
+---
 
 ## Conclusion
 
-This project demonstrates how Excel can be used to transform raw customer data into meaningful business insights.
+The analysis identified higher churn among customers aged 50–59 (56.04%), German customers (32.44%), and inactive members (26.85%), highlighting important areas for targeted retention efforts.
 
-The analysis identified customer segments with higher churn rates, particularly customers aged 50–59, inactive members, German customers, and customers holding three or more products.
+The most concerning finding was the 85.89% combined churn rate among customers holding three or four products (82.71% and 100.00%, respectively). Despite representing only 3.26% of the customer base, this pattern should not be dismissed. It could indicate potential overselling, unsuitable product combinations, or an underlying issue in the bank's sales and retention practices. It may also serve as an early warning indicator of a broader problem requiring further investigation.
 
-Through data cleaning, PivotTables, formula-based cross-checks, and an interactive dashboard, I was able to identify patterns, validate findings, and translate the results into practical business recommendations.
-
-The project also highlights the importance of recognising analytical limitations and identifying where additional data is needed before making business decisions.
+Although the analysis cannot establish the causes of churn, these findings provide valuable direction for identifying potential weaknesses and improving customer retention.
