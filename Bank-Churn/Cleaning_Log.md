@@ -1,29 +1,31 @@
 # Data Cleaning Log
 
-This document explains how the original dataset was cleaned and prepared for the Bank Customer Churn Analysis.
+This document records how the original messy dataset differs from the cleaned dataset used in the Bank Customer Churn Analysis, and why each change matters.
 
-It covers the issues found in the original Excel file, the changes made, and why each step was necessary.
+## About This Log
 
-The goal was to prepare one consistent dataset that could be used for PivotTables, calculations, and the interactive dashboard.
+The project started with two versions of the data: a messy file (`Bank_Churn_Messy.xlsx`) and a cleaned file. I used the cleaned version for all of my analysis.
+
+I did not perform the cleaning myself and could not see how it was done. To understand it, I compared the two files row by row (with help from Claude, an AI assistant) and documented every difference below.
+
+**Most differences could be fully verified.** Two could not be traced back to the messy file: the `HasCrCard` column and three missing ages (see steps 6 and 7). These are described openly.
 
 ---
 
-## A. Original Dataset
+## Original Dataset
 
-The original file was `Bank_Churn_Messy.xlsx`, which contained two separate worksheets.
+The messy file contained two separate worksheets.
 
 | Worksheet | Rows | Columns |
 |---|---:|---:|
 | Customer_Info | 10,001 | 8 |
 | Account_Info | 10,002 | 7 |
 
-The customer information and account information were stored separately.
+The customer information and account information were stored separately. The file also contained duplicate records, inconsistent country names, text-formatted numbers, and missing or placeholder values.
 
-There were also duplicate records, inconsistent country names, text-formatted numerical values, and some missing or placeholder values.
+### Cleaned Dataset
 
-### Final Dataset
-
-After cleaning, both worksheets were combined into one worksheet named `Bank_Churn`.
+The cleaned file combines both worksheets into one worksheet named `Bank_Churn`.
 
 | Description | Result |
 |---|---:|
@@ -35,62 +37,46 @@ After cleaning, both worksheets were combined into one worksheet named `Bank_Chu
 
 ---
 
-## B. Cleaning Process
+## Differences Between the Messy and Cleaned Files
 
-### 1. Removed Duplicate Records
+### 1. Duplicate Records Removed
 
-**Issue found:**
-
-There were duplicate records in both worksheets.
+**Difference found:**
 
 - `Customer_Info` contained 1 exact duplicate row (CustomerId 15628319).
 - `Account_Info` contained 2 exact duplicate rows (CustomerId 15634602 and 15628319).
 
-**What I did:**
+The cleaned file contains none of them. All 3 duplicate rows were removed.
 
-Removed all 3 duplicate rows.
+**Why it matters:**
 
-**Why:**
-
-Each customer should appear only once in the dataset.
-
-If duplicate records were left in place, some customers could be counted more than once, affecting customer totals and churn calculations.
+Each customer should appear only once. Duplicates would count some customers more than once and distort customer totals and churn calculations.
 
 **Rows affected:** 3
 
 **Importance:** Essential
 
-### 2. Combined the Two Worksheets
+### 2. Two Worksheets Combined
 
-**Issue found:**
+**Difference found:**
 
-Customer information and account information were stored in separate worksheets.
+Customer details were in `Customer_Info`, while account details, including `Exited`, were in `Account_Info`. The cleaned file combines them using `CustomerId`.
 
-The `Customer_Info` worksheet contained customer details, while `Account_Info` contained account-related information, including the `Exited` field.
+All 10,000 customer IDs match one-to-one. The `Tenure` column appeared in both worksheets with identical values, so only one copy is kept.
 
-**What I did:**
+**Why it matters:**
 
-Combined the two worksheets using `CustomerId` as the matching field.
-
-All 10,000 customer IDs matched one-to-one.
-
-The `Tenure` column appeared in both worksheets with identical values, so I kept only one copy.
-
-**Why:**
-
-The analysis required customer information and churn status to be available in the same row.
-
-Combining the worksheets made it possible to compare churn rates across different customer characteristics using PivotTables.
+The analysis needs customer information and churn status in the same row so that PivotTables can compare churn rates across customer characteristics.
 
 **Rows affected:** 10,000
 
 **Importance:** Essential
 
-### 3. Standardised Geography Values
+### 3. Geography Values Standardised
 
-**Issue found:**
+**Difference found:**
 
-France was represented using three different values:
+France appeared under three different values in the messy file:
 
 | Original Value | Customer Count |
 |---|---:|
@@ -98,13 +84,7 @@ France was represented using three different values:
 | French | 1,655 |
 | FRA | 1,618 |
 
-These values referred to the same country but were treated as separate categories.
-
-**What I did:**
-
-Changed `French` and `FRA` to `France`.
-
-The final country counts were:
+In the cleaned file, `French` and `FRA` are changed to `France`.
 
 | Country | Customers |
 |---|---:|
@@ -113,190 +93,143 @@ The final country counts were:
 | Spain | 2,477 |
 | **Total** | **10,000** |
 
-**Why:**
+**Why it matters:**
 
-Without standardising these values, Excel PivotTables would treat them as different countries.
-
-This would split France into three groups and produce misleading comparisons.
+Without this, PivotTables would treat the three values as separate countries, splitting France into three groups and producing misleading comparisons.
 
 **Rows affected:** 3,273
 
 **Importance:** Essential
 
-### 4. Fixed the Balance Data Type
+### 4. Balance Converted from Text to Numbers
 
-**Issue found:**
+**Difference found:**
 
-The `Balance` column was stored as text because the values included a euro symbol.
+In the messy file, `Balance` was stored as text with a euro symbol (for example `€83807.86`). In the cleaned file, the symbol is removed and the values are numbers. The numerical values are unchanged.
 
-For example:
+**Why it matters:**
 
-`€83807.86`
-
-**What I did:**
-
-Removed the euro symbol and converted the values into numbers.
-
-**Why:**
-
-Text-formatted values cannot be properly used for numerical calculations such as sums and averages.
-
-Although the final dashboard does not use Balance, converting it into a numerical field made the dataset cleaner and easier to work with.
+Text values cannot be used properly in sums and averages. The final dashboard does not use Balance, so this made the dataset cleaner rather than being required.
 
 **Rows affected:** 10,000
 
 **Importance:** Good practice
 
-### 5. Checked Missing and Placeholder Values
+### 5. Surname and EstimatedSalary Removed
 
-**Issue found:**
+**Difference found:**
 
-Three customers (IDs 15728693, 15580203, and 15756954) had blank `Surname` values.
+The cleaned file does not contain these two columns.
 
-Their `EstimatedSalary` values were also recorded as `-€999999`, which was a placeholder rather than an actual salary.
+- `Surname` contained 3 blank values (customers 15728693, 15580203 and 15756954).
+- `EstimatedSalary` was stored as text with a euro symbol, and the same 3 customers had the placeholder value `-€999999`.
 
-The `Age` values for these customers were already present.
+**Why it matters:**
 
-**What I did:**
-
-Left the missing Surname values and placeholder salaries unchanged because both columns were removed later.
-
-**Why:**
-
-Neither column was needed for the churn analysis.
-
-Removing them avoided inventing missing information or using placeholder values in calculations.
-
-**Rows affected:** 3
-
-**Importance:** Good practice
-
-### 6. Removed Surname and EstimatedSalary
-
-**Issue found:**
-
-Neither column was needed for the analysis.
-
-- `Surname` contained 3 blank values.
-- `EstimatedSalary` contained 3 placeholder values (`-€999999`) and was stored as text with a euro symbol.
-
-**What I did:**
-
-Removed both columns from the cleaned dataset.
-
-**Why:**
-
-**Surname**
-
-Surname was not relevant to the churn comparisons.
-
-`CustomerId` was already available and uniquely identified every customer, so keeping Surname was unnecessary.
-
-Removing it also avoided including unnecessary personal information in the public GitHub repository.
-
-**EstimatedSalary**
-
-EstimatedSalary was not used in the analysis or dashboard.
-
-Since it also contained placeholder values and required additional cleaning, I decided to remove it.
+- **Surname:** it was not relevant to the churn comparisons, `CustomerId` already identifies every customer uniquely, and removing it avoids publishing unnecessary personal information in a public repository.
+- **EstimatedSalary:** it was not used in the analysis or dashboard, and it contained placeholder values.
 
 **Columns removed:** 2
 
 **Importance:** Good practice
 
----
+### 6. Three Missing Ages Filled In
 
-## C. Final Data Preparation
+**Difference found:**
 
-### 7. Converted Age into Whole Numbers
+In the messy file, the `Age` values for the same 3 customers (15728693, 15580203 and 15756954) are blank. In the cleaned file they have values:
 
-**Issue found:**
+| CustomerId | Messy File | Cleaned File |
+|---|---|---:|
+| 15728693 | Blank | 43 |
+| 15580203 | Blank | 39 |
+| 15756954 | Blank | 32 |
 
-The `Age` column contained decimal values, such as `42.0`.
+**What I could not verify:**
 
-**What I did:**
+These ages cannot be derived from the messy file, and I do not know where the cleaned values came from. I used them as they appear in the cleaned file.
 
-Converted the values into whole numbers.
+**Impact:**
 
-**Why:**
+3 of 10,000 rows. Two fall in the 38–47 age bracket and one in the 28–37 bracket, so the effect on the results is negligible.
 
-Age is represented in whole years in this dataset.
+**Rows affected:** 3
 
-This made the column easier to read and work with.
+**Importance:** Essential for a complete dataset, but source unverified
 
-The age groupings would have worked with decimal values as well, so this was mainly a formatting improvement.
+### 7. HasCrCard Values Differ from the Messy File
+
+**Difference found:**
+
+In the messy file, the `HasCrCard` column is identical to the `IsActiveMember` column in every row, which suggests it was corrupted.
+
+The cleaned file contains different values. 4,992 of the 10,000 rows differ from the messy file, and `HasCrCard` no longer matches `IsActiveMember`. In the cleaned file, 7,055 customers (70.55%) have a credit card.
+
+**What I could not verify:**
+
+The cleaned values cannot be recreated from the messy file, and I do not know their source. I used the column as it appears in the cleaned file.
+
+**Impact:**
+
+`HasCrCard` is not used in the dashboard or the main findings. It is only used in the credit card comparison in the [FAQ](FAQ.md) (20.81% churn without a credit card vs 20.18% with one). Credit card ownership does not show a noticeable difference in churn.
+
+**Rows affected:** 4,992
+
+**Importance:** Column is not part of the main findings, but source unverified
+
+### 8. Age Stored as Whole Numbers
+
+**Difference found:**
+
+In the messy file, `Age` was stored with a decimal format (for example `42.0`). Every available age is already a whole number, so the cleaned file shows them as whole numbers (`42`) without changing any values.
+
+**Why it matters:**
+
+Age is recorded in whole years. This is a formatting improvement and has no effect on the age groupings.
 
 **Rows affected:** 10,000
 
 **Importance:** Optional
 
-### 8. Prepared the Exited Column
+### 9. Exited Column Prepared
 
-**Issue found:**
+**Difference found:**
 
-The original `Exited` column used numerical values:
+The messy `Exited` column used numbers (`1` = left, `0` = stayed). The cleaned file has readable `Yes` and `No` values, plus a separate numerical column named `Exited_numeric`.
 
-- `1` = Customer left.
-- `0` = Customer stayed.
+**Why it matters:**
 
-**What I did:**
-
-Created readable `Yes` and `No` values for the `Exited` field.
-
-I also kept a separate numerical column named `Exited_numeric`.
-
-- `1` = Churned.
-- `0` = Stayed.
-
-**Why:**
-
-The `Yes` and `No` values make the data easier to read and filter in Excel.
-
-The numerical copy is used for calculating churn rates.
-
-Churn rate is calculated as:
+The `Yes` and `No` labels are easier to read and filter. The numerical copy is used to calculate churn rates:
 
 **Churned customers ÷ Total customers in the group**
 
 **Rows affected:** 10,000
 
-**Importance:** Keeping `Exited_numeric` was essential for the calculations. The `Yes` and `No` labels were added for readability.
+**Importance:** `Exited_numeric` is essential for the calculations. The Yes/No labels are for readability.
 
-### 9. Added Helper Columns
+### 10. Helper Columns Added
 
-**Issue found:**
+**Difference found:**
 
-Some customer information, such as age and credit score, contained too many individual values to make comparisons easy.
-
-Additional columns were also needed to support the PivotTable calculations.
-
-**What I did:**
-
-Added the following helper columns:
+The cleaned file has three columns that do not exist in the messy file:
 
 | Helper Column | Purpose |
 |---|---|
 | `Count` | Assigns a value of 1 to each customer to support customer counts and PivotTable calculations. |
-| `Credit Score Bracket` | Groups credit scores into ranges, starting from 350–449 through 750–850. |
+| `Credit Score Bracket` | Groups credit scores into ranges, from 350–449 through 750–850. |
 | `Age Bracket` | Groups customers into 10-year age ranges, starting from 18–27. |
 
-**Why:**
+**Why it matters:**
 
-Grouping ages and credit scores makes it easier to compare customer segments without having to examine every individual value.
-
-The `Count` column also supports the calculated churn rate in the PivotTables.
+Grouping ages and credit scores makes it easier to compare customer segments without examining every individual value.
 
 **Rows affected:** 10,000
 
-**Importance:** The brackets were needed for the grouped charts. The Count column was added as a supporting calculation field.
+**Importance:** The brackets are needed for the grouped charts. `Count` is a supporting calculation field.
 
-### 10. Checked the Remaining Fields
+### 11. Remaining Fields Checked
 
-**Issue found:**
-
-After cleaning the dataset, I checked the remaining columns for possible inconsistencies.
-
-**What I checked:**
+After comparing the files, I checked the remaining fields of the cleaned dataset for inconsistencies.
 
 | Field | Check |
 |---|---|
@@ -307,21 +240,41 @@ After cleaning the dataset, I checked the remaining columns for possible inconsi
 | Age | Checked the values against the range of 18–92. |
 | Missing values | Confirmed that no missing values remained. |
 
-**What I found:**
-
-No additional issues were identified during these checks.
-
-**Why:**
-
-This helped ensure that the remaining fields were consistent before creating the PivotTables and dashboard.
+No additional issues were found.
 
 **Importance:** Essential
 
 ---
 
-## D. Final Result
+## Final Data Check
 
-After completing the cleaning process, the dataset contained:
+I compared the cleaned dataset against the messy file, row by row, matching on `CustomerId`.
+
+**Matched the original exactly (0 differences in 10,000 rows):**
+
+- CreditScore
+- Gender
+- Tenure
+- Balance (after removing the euro symbol)
+- NumOfProducts
+- IsActiveMember
+- Exited
+
+**Matched, apart from the 3 filled-in values:**
+
+- Age (3 blank ages in the messy file were filled in; see step 6)
+
+**Did not match:**
+
+- HasCrCard (see step 7)
+
+**Conclusion:**
+
+The fields used for the main findings (Age, Geography, NumOfProducts, IsActiveMember, CreditScore, Tenure and Exited) match the messy file, apart from the three filled-in ages and the standardised Geography labels. The two differences I could not trace are documented above and have a negligible or no effect on the main findings.
+
+---
+
+## Final Result
 
 | Description | Final Result |
 |---|---:|
@@ -332,28 +285,4 @@ After completing the cleaning process, the dataset contained:
 | Overall churn rate | 20.37% |
 | Countries | 3 |
 
-The final dataset was saved in a single worksheet named `Bank_Churn`.
-
-It was then used for the PivotTables, formula cross-checks, and Excel dashboard.
-
----
-
-## E. Final Data Check
-
-After removing duplicates and combining the two worksheets, I checked the cleaned data against the original file.
-
-The following fields matched the original records:
-
-- CreditScore
-- Gender
-- Tenure
-- Balance
-- NumOfProducts
-- IsActiveMember
-- Exited
-
-The comparison confirmed that the cleaning process did not change the actual values in these fields.
-
-The changes were limited to removing duplicate records, combining the worksheets, standardising inconsistent values, removing unused columns, and preparing the data for analysis.
-
-The final result was a cleaner dataset with 10,000 unique customers and no missing values, ready for the churn analysis.
+The final dataset is a single worksheet named `Bank_Churn`. It was used for the PivotTables, formula cross-checks, and Excel dashboard.
