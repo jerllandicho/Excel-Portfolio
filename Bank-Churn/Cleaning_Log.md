@@ -149,8 +149,7 @@ Removed both columns from the cleaned dataset.
 **Why:**
 
 - **Surname:** it was not relevant to the churn comparisons, `CustomerId` already identifies every customer uniquely, and removing it avoids publishing unnecessary personal information in a public repository. The blank values and the encoding problem were additional reasons not to keep it.
-- **EstimatedSalary:** it was not used in the analysis or dashboard, and the real salaries for the 3 placeholder customers could not be determined. Removing the column avoided inventing values or using placeholders in calculations.
-
+- **EstimatedSalary:** it was not used in the analysis or dashboard, and the real salaries for the 3 placeholder customers could not be determined. I later checked the original column and found no relationship with churn: the churn rate was about 20% in every salary group (lowest to highest fifth), so removing it did not lose any useful information. This check was run by Claude on the messy file and was manually validated before publishing.
 **Columns removed:** 2
 
 **Importance:** Good practice
