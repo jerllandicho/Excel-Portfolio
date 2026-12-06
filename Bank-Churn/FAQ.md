@@ -225,7 +225,7 @@ The values of CreditScore, Gender, Tenure, Balance, NumOfProducts, IsActiveMembe
   - `CustomerId` already identifies each customer uniquely, and is complete.
   - Surname contained 3 blank values, and 92 surnames had encoding errors (a `?` in place of accented letters).
   - Removing it also avoids publishing unnecessary personal information in a public repository.
-- **EstimatedSalary:** it was not used in the analysis, it was stored as text, and 3 customers had the placeholder value `-€999999` instead of a real salary.
+- **EstimatedSalary:** it was not used in the analysis, it was stored as text, and 3 customers had the placeholder value `-€999999` instead of a real salary. A later check of the original column showed no relationship with churn (about 20% churn in every salary group), so removing it did not lose any useful information.
 
 ### Q21. "Why is there both an Excel dashboard and an HTML dashboard?"
 
