@@ -6,7 +6,15 @@ The project includes data cleaning, exploratory data analysis (EDA), PivotTables
 
 **Overall Churn Rate: 20.37% (2,037 out of 10,000 customers)**
 
-**Read the [Project Summary](Summary.md) for a concise overview of the analysis and key findings.**
+### Where to Start
+
+| If you want... | Open |
+|---|---|
+| A 1-minute overview | [Summary](Summary.md) |
+| The full analysis | This README (keep scrolling) |
+| What the bank should do | [Recommendations](Recommendations.md) |
+| How the data was prepared and checked | [Cleaning Log](Cleaning_Log.md) and [Data Cross-check](Data_Crosscheck.md) |
+| Answers to likely questions | [FAQ](FAQ.md) |
 
 ## Dashboard
 
